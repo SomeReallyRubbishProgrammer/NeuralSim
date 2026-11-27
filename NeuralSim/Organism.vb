@@ -9,6 +9,7 @@ Public Class Organism
     End Enum
 
     Private _score As Integer
+    Private LastNeuralNetworkOuptut As Direction
     Public Property score As Integer
         Set(value As Integer)
             _score = value
@@ -42,12 +43,9 @@ Public Class Organism
         y = r.Next(0, Sim.grid.GridSize - 1)
         Sim.grid.SetSquare(x, y, SquareType.Organism)
     End Sub
-
-    Public Sub Update() 'update organism
+    Public Sub UpdatePosition()
         Try
-            Dim FoodAngle As Decimal = simulation.GetNearestFoodAngle(x, y)
-
-            Select Case NeuralNetwork.calculateDirection(FoodAngle)
+            Select Case LastNeuralNetworkOuptut
                 Case Direction.Up
                     If simulation.grid.GetSquareType(x, y + 1) = SquareType.Food Then
                         score += 1
@@ -87,8 +85,15 @@ Public Class Organism
                     End If
             End Select
         Catch ex As Exception
-            Debug.WriteLine(ex.ToString())
+            Debug.WriteLine(ex.Message)
         End Try
+
+    End Sub
+    Public Sub UpdateNeuralNetwork() 'update organism
+
+        Dim FoodAngle As Decimal = simulation.GetNearestFoodAngle(x, y)
+        LastNeuralNetworkOuptut = NeuralNetwork.calculateDirection(FoodAngle)
+
 
     End Sub
     Public Sub SetNeuralNetwork(p_Network As NeuralNetwork)

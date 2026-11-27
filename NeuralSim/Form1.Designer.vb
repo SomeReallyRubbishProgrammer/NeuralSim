@@ -49,8 +49,13 @@ Partial Class Form1
         FileToolStripMenuItem = New ToolStripMenuItem()
         btn_Menustrip_Pause = New ToolStripMenuItem()
         btn_Menustrip_Reset = New ToolStripMenuItem()
+        ToolStripSeparator1 = New ToolStripSeparator()
+        ImportParametersToolStripMenuItem = New ToolStripMenuItem()
+        ExportParametersToolStripMenuItem = New ToolStripMenuItem()
         toolStripSeparator2 = New ToolStripSeparator()
         ExitToolStripMenuItem = New ToolStripMenuItem()
+        PrefrencesToolStripMenuItem = New ToolStripMenuItem()
+        DarkModeToolStripMenuItem = New ToolStripMenuItem()
         HelpToolStripMenuItem = New ToolStripMenuItem()
         AboutToolStripMenuItem = New ToolStripMenuItem()
         HelpToolStripMenuItem1 = New ToolStripMenuItem()
@@ -77,8 +82,7 @@ Partial Class Form1
         lbl_SimGridSize = New Label()
         FlowLayoutPanel1 = New FlowLayoutPanel()
         tsc_Simulation = New ToolStripContainer()
-        PrefrencesToolStripMenuItem = New ToolStripMenuItem()
-        DarkModeToolStripMenuItem = New ToolStripMenuItem()
+        sfd_SaveSimSettings = New SaveFileDialog()
         CType(nup_MaxFood, ComponentModel.ISupportInitialize).BeginInit()
         CType(nup_MaxFoodTime, ComponentModel.ISupportInitialize).BeginInit()
         CType(nup_MinFoodTime, ComponentModel.ISupportInitialize).BeginInit()
@@ -239,9 +243,10 @@ Partial Class Form1
         ' tsb_PausePlay
         ' 
         tsb_PausePlay.AutoSize = False
+        tsb_PausePlay.BackColor = SystemColors.Control
         tsb_PausePlay.DisplayStyle = ToolStripItemDisplayStyle.Image
         tsb_PausePlay.Image = My.Resources.Resources.Play
-        tsb_PausePlay.ImageTransparentColor = Color.Magenta
+        tsb_PausePlay.ImageTransparentColor = Color.White
         tsb_PausePlay.Name = "tsb_PausePlay"
         tsb_PausePlay.Size = New Size(23, 23)
         tsb_PausePlay.Text = "Pause Simulation"
@@ -250,7 +255,7 @@ Partial Class Form1
         ' 
         tsb_Skip.DisplayStyle = ToolStripItemDisplayStyle.Image
         tsb_Skip.Image = My.Resources.Resources.Skip1
-        tsb_Skip.ImageTransparentColor = Color.Magenta
+        tsb_Skip.ImageTransparentColor = Color.White
         tsb_Skip.Name = "tsb_Skip"
         tsb_Skip.Size = New Size(23, 23)
         tsb_Skip.Text = "ToolStripButton1"
@@ -260,7 +265,7 @@ Partial Class Form1
         ' 
         tsp_Reset.DisplayStyle = ToolStripItemDisplayStyle.Image
         tsp_Reset.Image = My.Resources.Resources.Reset
-        tsp_Reset.ImageTransparentColor = Color.Magenta
+        tsp_Reset.ImageTransparentColor = Color.White
         tsp_Reset.Name = "tsp_Reset"
         tsp_Reset.Size = New Size(23, 23)
         tsp_Reset.Text = "Reset Simulation"
@@ -269,7 +274,7 @@ Partial Class Form1
         ' 
         tsb_SimulationSpeed.DisplayStyle = ToolStripItemDisplayStyle.Image
         tsb_SimulationSpeed.Image = My.Resources.Resources._1x
-        tsb_SimulationSpeed.ImageTransparentColor = Color.Magenta
+        tsb_SimulationSpeed.ImageTransparentColor = Color.White
         tsb_SimulationSpeed.Name = "tsb_SimulationSpeed"
         tsb_SimulationSpeed.Size = New Size(23, 23)
         tsb_SimulationSpeed.Text = "ToolStripButton3"
@@ -299,16 +304,18 @@ Partial Class Form1
         msp_Sumulation.Items.AddRange(New ToolStripItem() {FileToolStripMenuItem, PrefrencesToolStripMenuItem, HelpToolStripMenuItem})
         msp_Sumulation.Location = New Point(0, 0)
         msp_Sumulation.Name = "msp_Sumulation"
+        msp_Sumulation.RenderMode = ToolStripRenderMode.System
         msp_Sumulation.Size = New Size(664, 24)
         msp_Sumulation.TabIndex = 2
         msp_Sumulation.Text = "MenuStrip1"
         ' 
         ' FileToolStripMenuItem
         ' 
-        FileToolStripMenuItem.DropDownItems.AddRange(New ToolStripItem() {btn_Menustrip_Pause, btn_Menustrip_Reset, toolStripSeparator2, ExitToolStripMenuItem})
+        FileToolStripMenuItem.DropDownItems.AddRange(New ToolStripItem() {btn_Menustrip_Pause, btn_Menustrip_Reset, ToolStripSeparator1, ImportParametersToolStripMenuItem, ExportParametersToolStripMenuItem, toolStripSeparator2, ExitToolStripMenuItem})
         FileToolStripMenuItem.Name = "FileToolStripMenuItem"
         FileToolStripMenuItem.Size = New Size(76, 20)
         FileToolStripMenuItem.Text = "Simulation"
+        FileToolStripMenuItem.TextImageRelation = TextImageRelation.Overlay
         ' 
         ' btn_Menustrip_Pause
         ' 
@@ -316,7 +323,7 @@ Partial Class Form1
         btn_Menustrip_Pause.ImageTransparentColor = Color.Magenta
         btn_Menustrip_Pause.Name = "btn_Menustrip_Pause"
         btn_Menustrip_Pause.ShortcutKeys = Keys.Control Or Keys.K
-        btn_Menustrip_Pause.Size = New Size(146, 22)
+        btn_Menustrip_Pause.Size = New Size(172, 22)
         btn_Menustrip_Pause.Text = "&Pause"
         ' 
         ' btn_Menustrip_Reset
@@ -325,20 +332,51 @@ Partial Class Form1
         btn_Menustrip_Reset.ImageTransparentColor = Color.Magenta
         btn_Menustrip_Reset.Name = "btn_Menustrip_Reset"
         btn_Menustrip_Reset.ShortcutKeys = Keys.Control Or Keys.R
-        btn_Menustrip_Reset.Size = New Size(146, 22)
+        btn_Menustrip_Reset.Size = New Size(172, 22)
         btn_Menustrip_Reset.Tag = ""
         btn_Menustrip_Reset.Text = "&Reset"
+        ' 
+        ' ToolStripSeparator1
+        ' 
+        ToolStripSeparator1.Name = "ToolStripSeparator1"
+        ToolStripSeparator1.Size = New Size(169, 6)
+        ' 
+        ' ImportParametersToolStripMenuItem
+        ' 
+        ImportParametersToolStripMenuItem.Name = "ImportParametersToolStripMenuItem"
+        ImportParametersToolStripMenuItem.Size = New Size(172, 22)
+        ImportParametersToolStripMenuItem.Text = "Import Parameters"
+        ' 
+        ' ExportParametersToolStripMenuItem
+        ' 
+        ExportParametersToolStripMenuItem.Name = "ExportParametersToolStripMenuItem"
+        ExportParametersToolStripMenuItem.Size = New Size(172, 22)
+        ExportParametersToolStripMenuItem.Text = "Export Parameters"
         ' 
         ' toolStripSeparator2
         ' 
         toolStripSeparator2.Name = "toolStripSeparator2"
-        toolStripSeparator2.Size = New Size(143, 6)
+        toolStripSeparator2.Size = New Size(169, 6)
         ' 
         ' ExitToolStripMenuItem
         ' 
         ExitToolStripMenuItem.Name = "ExitToolStripMenuItem"
-        ExitToolStripMenuItem.Size = New Size(146, 22)
+        ExitToolStripMenuItem.Size = New Size(172, 22)
         ExitToolStripMenuItem.Text = "E&xit"
+        ' 
+        ' PrefrencesToolStripMenuItem
+        ' 
+        PrefrencesToolStripMenuItem.DropDownItems.AddRange(New ToolStripItem() {DarkModeToolStripMenuItem})
+        PrefrencesToolStripMenuItem.Name = "PrefrencesToolStripMenuItem"
+        PrefrencesToolStripMenuItem.Size = New Size(74, 20)
+        PrefrencesToolStripMenuItem.Text = "Prefrences"
+        ' 
+        ' DarkModeToolStripMenuItem
+        ' 
+        DarkModeToolStripMenuItem.Name = "DarkModeToolStripMenuItem"
+        DarkModeToolStripMenuItem.ShortcutKeys = Keys.Control Or Keys.D
+        DarkModeToolStripMenuItem.Size = New Size(174, 22)
+        DarkModeToolStripMenuItem.Text = "Dark Mode"
         ' 
         ' HelpToolStripMenuItem
         ' 
@@ -350,13 +388,13 @@ Partial Class Form1
         ' AboutToolStripMenuItem
         ' 
         AboutToolStripMenuItem.Name = "AboutToolStripMenuItem"
-        AboutToolStripMenuItem.Size = New Size(180, 22)
+        AboutToolStripMenuItem.Size = New Size(116, 22)
         AboutToolStripMenuItem.Text = "&About..."
         ' 
         ' HelpToolStripMenuItem1
         ' 
         HelpToolStripMenuItem1.Name = "HelpToolStripMenuItem1"
-        HelpToolStripMenuItem1.Size = New Size(180, 22)
+        HelpToolStripMenuItem1.Size = New Size(116, 22)
         HelpToolStripMenuItem1.Text = "Help"
         ' 
         ' TabControl1
@@ -372,6 +410,7 @@ Partial Class Form1
         ' 
         ' tbp_Simulation
         ' 
+        tbp_Simulation.BackColor = Color.White
         tbp_Simulation.Controls.Add(TableLayoutPanel1)
         tbp_Simulation.Location = New Point(4, 24)
         tbp_Simulation.Name = "tbp_Simulation"
@@ -379,7 +418,6 @@ Partial Class Form1
         tbp_Simulation.Size = New Size(656, 385)
         tbp_Simulation.TabIndex = 0
         tbp_Simulation.Text = "Simulation"
-        tbp_Simulation.UseVisualStyleBackColor = True
         ' 
         ' TableLayoutPanel1
         ' 
@@ -621,18 +659,9 @@ Partial Class Form1
         tsc_Simulation.TabIndex = 0
         tsc_Simulation.Text = "ToolStripContainer1"
         ' 
-        ' PrefrencesToolStripMenuItem
+        ' sfd_SaveSimSettings
         ' 
-        PrefrencesToolStripMenuItem.DropDownItems.AddRange(New ToolStripItem() {DarkModeToolStripMenuItem})
-        PrefrencesToolStripMenuItem.Name = "PrefrencesToolStripMenuItem"
-        PrefrencesToolStripMenuItem.Size = New Size(74, 20)
-        PrefrencesToolStripMenuItem.Text = "Prefrences"
-        ' 
-        ' DarkModeToolStripMenuItem
-        ' 
-        DarkModeToolStripMenuItem.Name = "DarkModeToolStripMenuItem"
-        DarkModeToolStripMenuItem.Size = New Size(180, 22)
-        DarkModeToolStripMenuItem.Text = "Dark Mode"
+        sfd_SaveSimSettings.Filter = "NeuralSim Settings file|*.nss"
         ' 
         ' Form1
         ' 
@@ -741,5 +770,9 @@ Partial Class Form1
     Friend WithEvents tsc_Simulation As ToolStripContainer
     Friend WithEvents PrefrencesToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents DarkModeToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents ToolStripSeparator1 As ToolStripSeparator
+    Friend WithEvents ImportParametersToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents ExportParametersToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents sfd_SaveSimSettings As SaveFileDialog
 
 End Class

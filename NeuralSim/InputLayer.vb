@@ -18,5 +18,8 @@
     Function ActivationFunction(p_input As Decimal) As Decimal
         Return (-(p_input - 1) ^ 2 + 1)
     End Function
+    Sub mutate(MutationValue As Decimal)
+
+    End Sub
 
 End Class

@@ -44,21 +44,26 @@ Public Class Simulation
         MaxFoodTime = p_MaxFoodTime
         FoodSpawnRate = p_FoodSpawnRate / 100
         TicksPerGeneration = p_TicksPerGeneration
-
     End Sub
     Sub New(p_grid As SimGrid, p_OrganismCount As Decimal)
-        grid = p_grid
-        For i = 0 To p_OrganismCount - 1
-            organisms.Add(New Organism(Me))
+        Try
+            grid = p_grid
+            For i = 0 To p_OrganismCount - 1
+                organisms.Add(New Organism(Me))
 
-        Next
-
-
-
+            Next
+        Catch ex As Exception
+            MsgBox($"{ex.Message} when creating simulation")
+        End Try
     End Sub
     Sub NewGeneration()
+        Form1.simgrid.Clear()
+        food.Clear()
+        FoodCount = 0
         generation += 1
-
+        For Each o As Organism In organisms
+            o.score = 0
+        Next
 
 
 
@@ -68,36 +73,47 @@ Public Class Simulation
 
     Sub updateSimulation()
 
-
+        'Try
 
         updatefood()
-        Threading.ThreadPool.SetMaxThreads(100, 100)
-        Threading.ThreadPool.SetMinThreads(2, 2)
+            Threading.ThreadPool.SetMaxThreads(100, 100)
+            Threading.ThreadPool.SetMinThreads(2, 2)
 
-        Dim Tasks(organisms.Count - 1) As Task
-        Try
-            For i = 0 To organisms.Count - 1
-                Tasks(i) = (Task.Run(AddressOf organisms(i).Update))
-            Next
-        Catch ex As Exception
-            Debug.WriteLine(ex.Message)
-        End Try
+            Dim Tasks(organisms.Count - 1) As Task
+            Try
+                For i = 0 To organisms.Count - 1
+                    Tasks(i) = (Task.Run(AddressOf organisms(i).UpdateNeuralNetwork))
+                Next
+            Catch ex As Exception
+                MsgBox($"{ex.Message} when updating neural networks")
+            End Try
+            Task.WaitAll(Tasks)
+            Try
+                For i = 0 To organisms.Count - 1
+                    Tasks(i) = (Task.Run(AddressOf organisms(i).UpdatePosition))
+                Next
+            Catch ex As Exception
+                MsgBox($"{ex.Message} when updating organism position")
+            End Try
+            Task.WaitAll(Tasks)
 
-        Task.WaitAll(Tasks)
-
-        'For Each o As Organism In organisms
-        '    o.Update()
-        'Next
+            'For Each o As Organism In organisms
+            '    o.Update()
+            'Next
 
 
 
 
-        Form1.lbl_TicksThisGeneration.Text = $"Generation {generation} Tick {TotalTicks}/{TicksPerGeneration}"
-        Form1.lbl_Highscore.Text = GetHighest.score
+            Form1.lbl_TicksThisGeneration.Text = $"Generation {generation} Tick {TotalTicks}/{TicksPerGeneration}"
+            Form1.lbl_Highscore.Text = GetHighest(organisms).score
 
-        TicksThisSecond += 1
+            TicksThisSecond += 1
 
-        TotalTicks += 1
+            TotalTicks += 1
+            ' Catch ex As Exception
+        '    MsgBox($"{ex.Message} when updating simulation")
+        'End Try
+
 
     End Sub
 
@@ -144,8 +160,13 @@ Public Class Simulation
 
     End Function
     Sub MutateOrganisms()
-        For Each o As Organism In organisms
-            o.mutaute(0.3)
+        For i = 0 To organisms.Count - 1
+            If organisms(i).score > 0 Then
+                organisms(i).mutaute((GetHighest(organisms).score / organisms(i).score))
+            Else
+                organisms(i) = New Organism(Me)
+            End If
+
         Next
     End Sub
 

@@ -41,6 +41,9 @@
         Return Math.Sin(p_input)
     End Function
     Sub Mutate(MutationValue As Decimal)
+        For Each w In weights
+            w += Form1.r.Next(-Math.Min(MutationValue, 1 - w), Math.Min(MutationValue, 1 - w))
+        Next
         bias += Form1.r.Next(-Math.Min(MutationValue, 1 - bias), Math.Min(MutationValue, 1 - bias))
     End Sub
     Function combine(p_neuron As Neuron) As Neuron

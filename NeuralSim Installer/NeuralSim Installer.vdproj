@@ -37,6 +37,22 @@
         "PrivateKeyFile" = "8:"
         "TimeStampServer" = "8:"
         "InstallerBootstrapper" = "3:2"
+            "BootstrapperCfg:{63ACBE69-63AA-4F98-B2B6-99F9E24495F2}"
+            {
+            "Enabled" = "11:TRUE"
+            "PromptEnabled" = "11:TRUE"
+            "PrerequisitesLocation" = "2:1"
+            "Url" = "8:"
+            "ComponentsUrl" = "8:"
+                "Items"
+                {
+                    "{EDC2488A-8267-493A-A98E-7D9C3B36CDF3}:.NETFramework,Version=v4.7.2"
+                    {
+                    "Name" = "8:Microsoft .NET Framework 4.7.2 (x86 and x64)"
+                    "ProductCode" = "8:.NETFramework,Version=v4.7.2"
+                    }
+                }
+            }
         }
         "Release"
         {
@@ -53,6 +69,14 @@
         "PrivateKeyFile" = "8:"
         "TimeStampServer" = "8:"
         "InstallerBootstrapper" = "3:2"
+            "BootstrapperCfg:{63ACBE69-63AA-4F98-B2B6-99F9E24495F2}"
+            {
+            "Enabled" = "11:TRUE"
+            "PromptEnabled" = "11:TRUE"
+            "PrerequisitesLocation" = "2:1"
+            "Url" = "8:"
+            "ComponentsUrl" = "8:"
+            }
         }
     }
     "Deployable"
@@ -139,22 +163,22 @@
         "Product"
         {
         "Name" = "8:Microsoft Visual Studio"
-        "ProductName" = "8:NeuralSim Installer"
-        "ProductCode" = "8:{C8953E57-7CFC-4975-9AAE-C97DAAD03313}"
-        "PackageCode" = "8:{94BE6240-4606-40B4-8289-F127AB644A0E}"
+        "ProductName" = "8:NeuralSim"
+        "ProductCode" = "8:{E826CB5B-D9B7-49DF-95F7-9C23F61186E1}"
+        "PackageCode" = "8:{E748FCD5-4DC9-48EF-BA01-5D32E3E08347}"
         "UpgradeCode" = "8:{3703D551-1038-4333-9839-AA43C57E6D6B}"
         "AspNetVersion" = "8:2.0.50727.0"
         "RestartWWWService" = "11:FALSE"
-        "RemovePreviousVersions" = "11:FALSE"
+        "RemovePreviousVersions" = "11:TRUE"
         "DetectNewerInstalledVersion" = "11:TRUE"
         "InstallAllUsers" = "11:FALSE"
-        "ProductVersion" = "8:1.0.0"
-        "Manufacturer" = "8:stevendickinson17@icloud.com"
+        "ProductVersion" = "8:1.0.1"
+        "Manufacturer" = "8:SomereallyRubbishProgrammer"
         "ARPHELPTELEPHONE" = "8:"
         "ARPHELPLINK" = "8:"
         "Title" = "8:NeuralSim Installer"
         "Subject" = "8:"
-        "ARPCONTACT" = "8:stevendickinson17@icloud.com"
+        "ARPCONTACT" = "8:SomereallyRubbishProgrammer"
         "Keywords" = "8:"
         "ARPCOMMENTS" = "8:"
         "ARPURLINFOABOUT" = "8:"
@@ -690,7 +714,7 @@
         {
             "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_A859D7C231A44392B35E977C97CF8FBA"
             {
-            "SourcePath" = "8:..\\NeuralSim\\obj\\Release\\net8.0-windows\\apphost.exe"
+            "SourcePath" = "8:..\\NeuralSim\\obj\\Debug\\net8.0-windows\\apphost.exe"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_67AF71FDB99C4B958AAF9D846F8F914F"

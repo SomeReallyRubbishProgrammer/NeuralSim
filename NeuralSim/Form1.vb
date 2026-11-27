@@ -1,9 +1,14 @@
-﻿Imports System.Linq.Expressions
+﻿Imports System.ComponentModel
+Imports System.Linq.Expressions
 Imports System.Net.Sockets
+Imports System.Runtime.CompilerServices
 Imports System.Threading
 
 
 Public Class Form1
+    Dim backColor As Color
+    Dim foreColor As Color
+    Dim controlColor As Color
     Public r As New Random
     Public simgrid As SimGrid
     Dim sim As Simulation
@@ -38,7 +43,7 @@ Public Class Form1
 
 
         tpsTimer.Start()
-
+        SetTheme()
 
     End Sub
     Sub UpdateTPS()
@@ -106,20 +111,17 @@ Public Class Form1
     End Sub
 
     Private Sub AboutToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles AboutToolStripMenuItem.Click
-
         OpenWebPage("https://github.com/SomeReallyRubbishProgrammer/NeuralSim")
     End Sub
 
     Sub OpenWebPage(p_url As String)
-
         Try
             Dim psi As New ProcessStartInfo()
             psi.FileName = p_url
             psi.UseShellExecute = True
             Process.Start(psi)
         Catch ex As Exception
-            MsgBox(ex.Message)
-
+            MsgBox($"{ex.Message} opening webpage {p_url}")
         End Try
     End Sub
 
@@ -128,30 +130,78 @@ Public Class Form1
     End Sub
 
     Private Sub HelpToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles HelpToolStripMenuItem1.Click
+
         OpenWebPage("https://github.com/SomeReallyRubbishProgrammer/NeuralSim/wiki/Help")
     End Sub
 
-    Private Sub DarkModeToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles DarkModeToolStripMenuItem.Click
+    Private Sub DarkModeToolStripMenuItem_Click(
+            sender As Object,
+            e As EventArgs) Handles DarkModeToolStripMenuItem.Click
+
         DarkMode = Not DarkMode
+        DarkModeToolStripMenuItem.Checked = DarkMode
+
+        SetTheme()
+    End Sub
+    Private Sub SetTheme()
         If DarkMode Then
-            Me.BackColor = Color.Black
-            tbp_Simulation.BackColor = Color.Black
-            tbp_Simulation.BackColor = Color.Black
-            FlowLayoutPanel2.BackColor = Color.Black
-            Me.ForeColor = Color.Gray
-            tbp_Simulation.ForeColor = Color.Gray
-            tbp_SimulationSettings.ForeColor = Color.Gray
+            backColor = Color.FromArgb(32, 32, 32)
+            foreColor = Color.Gray
+            controlColor = Color.FromArgb(45, 45, 48)
         Else
-            Me.BackColor = Color.White
-            tbp_Simulation.BackColor = Color.White
-            tbp_Simulation.BackColor = Color.White
-            FlowLayoutPanel2.BackColor = Color.White
-            Me.ForeColor = Color.Black
-            tbp_Simulation.ForeColor = Color.Black
-            tbp_SimulationSettings.ForeColor = Color.Black
+            backColor = Color.White
+            foreColor = Color.Black
+            controlColor = SystemColors.Window
+        End If
+
+        ThemeControl(Me, backColor, foreColor, controlColor)
+
+        For Each i As ToolStripItem In msp_Sumulation.Items
+            Debug.WriteLine(i.Name)
+            ThemeToolStripItem(i, backColor, foreColor)
+        Next
+
+        For Each i As ToolStripItem In tsp_SimulationControls.Items
+            i.BackColor = backColor
+            i.ForeColor = foreColor
+        Next
+    End Sub
+
+    Sub ThemeControl(control As Control, backColor As Color, foreColor As Color, controlColor As Color)
+        If TypeOf control IsNot SimGrid Then
+            control.ForeColor = foreColor
+            control.BackColor = backColor
+            control.BackColor = controlColor
+
+            For Each c As Control In control.Controls
+                ThemeControl(c, backColor, foreColor, controlColor)
+            Next
+        End If
+    End Sub
+    Sub ThemeToolStripItem(item As ToolStripItem, backColor As Color, foreColor As Color)
+        item.BackColor = backColor
+        item.ForeColor = foreColor
+        If TypeOf item Is ToolStripMenuItem Then
+            Dim dropdownitem As ToolStripDropDownItem = item
+            dropdownitem.DropDown.BackColor = backColor
+            dropdownitem.DropDown.ForeColor = foreColor
         End If
 
 
-        DarkModeToolStripMenuItem.Checked = DarkMode
+    End Sub
+
+    Sub tsb_Skip_Click(sender As Object, e As EventArgs) Handles tsb_Skip.Click
+        sim.updateSimulation()
+    End Sub
+
+    Private Sub ExportParametersToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ExportParametersToolStripMenuItem.Click
+        sfd_SaveSimSettings.ShowDialog()
+    End Sub
+
+    Private Sub sfd_SaveSimSettings_FileOk(sender As Object, e As CancelEventArgs) Handles sfd_SaveSimSettings.FileOk
+
+        Using writer As New System.IO.StreamWriter(sfd_SaveSimSettings.OpenFile())
+            writer.Write($"OrganismCount: {nup_Organisms.Value}, ")
+        End Using
     End Sub
 End Class
