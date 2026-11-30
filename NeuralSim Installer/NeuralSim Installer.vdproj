@@ -76,6 +76,14 @@
             "PrerequisitesLocation" = "2:1"
             "Url" = "8:"
             "ComponentsUrl" = "8:"
+                "Items"
+                {
+                    "{EDC2488A-8267-493A-A98E-7D9C3B36CDF3}:.NETFramework,Version=v4.7.2"
+                    {
+                    "Name" = "8:Microsoft .NET Framework 4.7.2 (x86 and x64)"
+                    "ProductCode" = "8:.NETFramework,Version=v4.7.2"
+                    }
+                }
             }
         }
     }
@@ -165,7 +173,7 @@
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:NeuralSim"
         "ProductCode" = "8:{E826CB5B-D9B7-49DF-95F7-9C23F61186E1}"
-        "PackageCode" = "8:{E748FCD5-4DC9-48EF-BA01-5D32E3E08347}"
+        "PackageCode" = "8:{5CA47EDA-67E0-4AB6-8978-B26FAAA67F37}"
         "UpgradeCode" = "8:{3703D551-1038-4333-9839-AA43C57E6D6B}"
         "AspNetVersion" = "8:2.0.50727.0"
         "RestartWWWService" = "11:FALSE"

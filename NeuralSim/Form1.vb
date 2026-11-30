@@ -1,7 +1,9 @@
 ﻿Imports System.ComponentModel
+Imports System.IO
 Imports System.Linq.Expressions
 Imports System.Net.Sockets
 Imports System.Runtime.CompilerServices
+Imports System.Text.RegularExpressions
 Imports System.Threading
 
 
@@ -25,12 +27,11 @@ Public Class Form1
 
         simgrid = New SimGrid(Panel1)
         simgrid.SquareSize = 48
-        simgrid.GridSize = 20
+        simgrid.GridSize = 20                                                'create the simulation grid
         ResetSimulation()
-        tpsTimer.Interval = 500
-        t.Interval = 1
 
-        AddHandler tpsTimer.Tick, Sub(s, eventargs) UpdateTPS()
+
+        AddHandler tpsTimer.Tick, Sub(s, eventargs) UpdateTPS()              ' set up handlers for button clicks, timers etc
         AddHandler t.Tick, Sub(s, eventargs) sim.updateSimulation()
         AddHandler nup_MaxFood.ValueChanged, Sub() UpdateSettings()
         AddHandler nup_FoodSpawnRate.ValueChanged, Sub() UpdateSettings()
@@ -40,12 +41,36 @@ Public Class Form1
         AddHandler ExitToolStripMenuItem.Click, Sub() End
         AddHandler btn_Menustrip_Pause.Click, Sub() pause()
         AddHandler tsb_PausePlay.Click, Sub() pause()
-
-
-        tpsTimer.Start()
+        loadConfig()
+        tpsTimer.Interval = 500
+        t.Interval = 1
+        tpsTimer.Start()                                                    'set up timers for tps counter and simulation timer
         SetTheme()
 
     End Sub
+    Sub SaveConfig()
+        Using writer As New StreamWriter("Config.txt")
+            writer.Flush()
+            writer.Write($"Darkmode={DarkMode.ToString};HiddenLayerNodes={nup_HiddenLayerNodes.Value};HidddenLayers={nup_HiddenLayers.Value};MaxFood={nup_MaxFood.Value};FoodSpawnRate={nup_FoodSpawnRate.Value};MinFoodTime={nup_MinFoodTime.Value};MaxFoodTime={nup_MaxFoodTime.Value};TicksPerGeneration={nup_TicksPerGeneration.Value},OrganismCount={nup_Organisms.Value};GridSize={nup_SimGridSize.Value}")
+        End Using
+    End Sub
+    Function loadConfig() As Boolean
+        Using reader As New System.IO.StreamReader("Config.txt")
+            Dim Configtext As String = reader.ReadToEnd
+            Dim TextcheckPattern As String = "^DarkMode=(True|False);HiddenLayerNodes=[0-9]+;HidddenLayers=[0-9]+;MaxFood=[0-9]+;FoodSpawnRate=[0-9]+;MinFoodTime=[0-9]+;MaxFoodTime=[0-9]+;TicksPerGeneration=[0-9]+,OrganismCount=[0-9]+;GridSize=[0-9]+$"
+            'If Regex.IsMatch(Configtext, TextcheckPattern) Then
+            If Split(Configtext, ";").First.Contains("T") Then
+                DarkMode = True
+            Else
+                DarkMode = False
+                End If
+            'End If
+
+
+
+        End Using
+
+    End Function
     Sub UpdateTPS()
 
         lbl_TicksThisSecond.Text = $"Ticks/s: {sim.TicksThisSecond * 2}"
@@ -94,10 +119,10 @@ Public Class Form1
         simgrid.Clear()
         simgrid.GridSize = nup_SimGridSize.Value
         sim = New Simulation(simgrid, nup_Organisms.Value)
-        sim.SetParameters(nup_MaxFood.Value, nup_MinFoodTime.Value, nup_MaxFoodTime.Value, nup_FoodSpawnRate.Value, num_TicksPerGeneration.Value)
+        sim.SetParameters(nup_MaxFood.Value, nup_MinFoodTime.Value, nup_MaxFoodTime.Value, nup_FoodSpawnRate.Value, nup_TicksPerGeneration.Value)
     End Sub
     Sub UpdateSettings()
-        sim.SetParameters(nup_MaxFood.Value, nup_MinFoodTime.Value, nup_MaxFoodTime.Value, nup_FoodSpawnRate.Value, num_TicksPerGeneration.Value)
+        sim.SetParameters(nup_MaxFood.Value, nup_MinFoodTime.Value, nup_MaxFoodTime.Value, nup_FoodSpawnRate.Value, nup_TicksPerGeneration.Value)
     End Sub
 
 
@@ -140,6 +165,8 @@ Public Class Form1
 
         DarkMode = Not DarkMode
         DarkModeToolStripMenuItem.Checked = DarkMode
+
+        SaveConfig()
 
         SetTheme()
     End Sub
@@ -199,9 +226,8 @@ Public Class Form1
     End Sub
 
     Private Sub sfd_SaveSimSettings_FileOk(sender As Object, e As CancelEventArgs) Handles sfd_SaveSimSettings.FileOk
-
         Using writer As New System.IO.StreamWriter(sfd_SaveSimSettings.OpenFile())
-            writer.Write($"OrganismCount: {nup_Organisms.Value}, ")
+            writer.Write($"HiddenLayerNodes={nup_HiddenLayerNodes.Value};HidddenLayers={nup_HiddenLayers.Value};MaxFood={nup_MaxFood.Value};FoodSpawnRate={nup_FoodSpawnRate.Value};MinFoodTime={nup_MinFoodTime.Value};MaxFoodTime={nup_MaxFoodTime.Value};TicksPerGeneration={nup_TicksPerGeneration.Value},OrganismCount={nup_Organisms.Value};GridSize={nup_SimGridSize.Value}")
         End Using
     End Sub
 End Class

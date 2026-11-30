@@ -32,9 +32,9 @@ Partial Class Form1
         lbl_MinFoodTime = New Label()
         nup_MinFoodTime = New NumericUpDown()
         lbl_HiddenLayerCount = New Label()
-        NumericUpDown2 = New NumericUpDown()
+        nup_HiddenLayers = New NumericUpDown()
         lbl_HiddenLayerNodes = New Label()
-        NumericUpDown1 = New NumericUpDown()
+        nup_HiddenLayerNodes = New NumericUpDown()
         gpb_NeuralNetwork = New GroupBox()
         UpdateTimer = New Timer(components)
         tsp_SimulationControls = New ToolStrip()
@@ -72,7 +72,7 @@ Partial Class Form1
         lbl_FoodSpawnRate = New Label()
         nup_FoodSpawnRate = New NumericUpDown()
         gpb_Generation = New GroupBox()
-        num_TicksPerGeneration = New NumericUpDown()
+        nup_TicksPerGeneration = New NumericUpDown()
         lbl_TicksPerGeneration = New Label()
         gpb_Organisms = New GroupBox()
         nup_Organisms = New NumericUpDown()
@@ -86,8 +86,8 @@ Partial Class Form1
         CType(nup_MaxFood, ComponentModel.ISupportInitialize).BeginInit()
         CType(nup_MaxFoodTime, ComponentModel.ISupportInitialize).BeginInit()
         CType(nup_MinFoodTime, ComponentModel.ISupportInitialize).BeginInit()
-        CType(NumericUpDown2, ComponentModel.ISupportInitialize).BeginInit()
-        CType(NumericUpDown1, ComponentModel.ISupportInitialize).BeginInit()
+        CType(nup_HiddenLayers, ComponentModel.ISupportInitialize).BeginInit()
+        CType(nup_HiddenLayerNodes, ComponentModel.ISupportInitialize).BeginInit()
         gpb_NeuralNetwork.SuspendLayout()
         tsp_SimulationControls.SuspendLayout()
         msp_Sumulation.SuspendLayout()
@@ -100,7 +100,7 @@ Partial Class Form1
         gpb_Food.SuspendLayout()
         CType(nup_FoodSpawnRate, ComponentModel.ISupportInitialize).BeginInit()
         gpb_Generation.SuspendLayout()
-        CType(num_TicksPerGeneration, ComponentModel.ISupportInitialize).BeginInit()
+        CType(nup_TicksPerGeneration, ComponentModel.ISupportInitialize).BeginInit()
         gpb_Organisms.SuspendLayout()
         CType(nup_Organisms, ComponentModel.ISupportInitialize).BeginInit()
         gpb_SimulationGrid.SuspendLayout()
@@ -182,16 +182,16 @@ Partial Class Form1
         lbl_HiddenLayerCount.Text = "Hidden Layers"
         ToolTip1.SetToolTip(lbl_HiddenLayerCount, "Number of hidden layers in all neural networks")
         ' 
-        ' NumericUpDown2
+        ' nup_HiddenLayers
         ' 
-        NumericUpDown2.Location = New Point(156, 46)
-        NumericUpDown2.Maximum = New Decimal(New Integer() {15, 0, 0, 0})
-        NumericUpDown2.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
-        NumericUpDown2.Name = "NumericUpDown2"
-        NumericUpDown2.Size = New Size(120, 23)
-        NumericUpDown2.TabIndex = 14
-        ToolTip1.SetToolTip(NumericUpDown2, "Number of hidden layers in all neural networks")
-        NumericUpDown2.Value = New Decimal(New Integer() {5, 0, 0, 0})
+        nup_HiddenLayers.Location = New Point(156, 46)
+        nup_HiddenLayers.Maximum = New Decimal(New Integer() {15, 0, 0, 0})
+        nup_HiddenLayers.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
+        nup_HiddenLayers.Name = "nup_HiddenLayers"
+        nup_HiddenLayers.Size = New Size(120, 23)
+        nup_HiddenLayers.TabIndex = 14
+        ToolTip1.SetToolTip(nup_HiddenLayers, "Number of hidden layers in all neural networks")
+        nup_HiddenLayers.Value = New Decimal(New Integer() {5, 0, 0, 0})
         ' 
         ' lbl_HiddenLayerNodes
         ' 
@@ -203,25 +203,25 @@ Partial Class Form1
         lbl_HiddenLayerNodes.Text = "Hidden Layer Nodes"
         ToolTip1.SetToolTip(lbl_HiddenLayerNodes, "Number of nodes in all hidden layers")
         ' 
-        ' NumericUpDown1
+        ' nup_HiddenLayerNodes
         ' 
-        NumericUpDown1.Location = New Point(156, 17)
-        NumericUpDown1.Maximum = New Decimal(New Integer() {50, 0, 0, 0})
-        NumericUpDown1.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
-        NumericUpDown1.Name = "NumericUpDown1"
-        NumericUpDown1.Size = New Size(120, 23)
-        NumericUpDown1.TabIndex = 12
-        ToolTip1.SetToolTip(NumericUpDown1, "Number of nodes in all hidden layers")
-        NumericUpDown1.Value = New Decimal(New Integer() {10, 0, 0, 0})
+        nup_HiddenLayerNodes.Location = New Point(156, 17)
+        nup_HiddenLayerNodes.Maximum = New Decimal(New Integer() {50, 0, 0, 0})
+        nup_HiddenLayerNodes.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
+        nup_HiddenLayerNodes.Name = "nup_HiddenLayerNodes"
+        nup_HiddenLayerNodes.Size = New Size(120, 23)
+        nup_HiddenLayerNodes.TabIndex = 12
+        ToolTip1.SetToolTip(nup_HiddenLayerNodes, "Number of nodes in all hidden layers")
+        nup_HiddenLayerNodes.Value = New Decimal(New Integer() {10, 0, 0, 0})
         ' 
         ' gpb_NeuralNetwork
         ' 
         gpb_NeuralNetwork.AutoSize = True
         gpb_NeuralNetwork.AutoSizeMode = AutoSizeMode.GrowAndShrink
         gpb_NeuralNetwork.Controls.Add(lbl_HiddenLayerCount)
-        gpb_NeuralNetwork.Controls.Add(NumericUpDown2)
+        gpb_NeuralNetwork.Controls.Add(nup_HiddenLayers)
         gpb_NeuralNetwork.Controls.Add(lbl_HiddenLayerNodes)
-        gpb_NeuralNetwork.Controls.Add(NumericUpDown1)
+        gpb_NeuralNetwork.Controls.Add(nup_HiddenLayerNodes)
         gpb_NeuralNetwork.Location = New Point(3, 3)
         gpb_NeuralNetwork.Name = "gpb_NeuralNetwork"
         gpb_NeuralNetwork.Size = New Size(282, 91)
@@ -538,7 +538,7 @@ Partial Class Form1
         ' 
         gpb_Generation.AutoSize = True
         gpb_Generation.AutoSizeMode = AutoSizeMode.GrowAndShrink
-        gpb_Generation.Controls.Add(num_TicksPerGeneration)
+        gpb_Generation.Controls.Add(nup_TicksPerGeneration)
         gpb_Generation.Controls.Add(lbl_TicksPerGeneration)
         gpb_Generation.Location = New Point(3, 255)
         gpb_Generation.Name = "gpb_Generation"
@@ -547,15 +547,15 @@ Partial Class Form1
         gpb_Generation.TabStop = False
         gpb_Generation.Text = "Genaration"
         ' 
-        ' num_TicksPerGeneration
+        ' nup_TicksPerGeneration
         ' 
-        num_TicksPerGeneration.Location = New Point(156, 17)
-        num_TicksPerGeneration.Maximum = New Decimal(New Integer() {100000, 0, 0, 0})
-        num_TicksPerGeneration.Minimum = New Decimal(New Integer() {10, 0, 0, 0})
-        num_TicksPerGeneration.Name = "num_TicksPerGeneration"
-        num_TicksPerGeneration.Size = New Size(120, 23)
-        num_TicksPerGeneration.TabIndex = 8
-        num_TicksPerGeneration.Value = New Decimal(New Integer() {1000, 0, 0, 0})
+        nup_TicksPerGeneration.Location = New Point(156, 17)
+        nup_TicksPerGeneration.Maximum = New Decimal(New Integer() {100000, 0, 0, 0})
+        nup_TicksPerGeneration.Minimum = New Decimal(New Integer() {10, 0, 0, 0})
+        nup_TicksPerGeneration.Name = "nup_TicksPerGeneration"
+        nup_TicksPerGeneration.Size = New Size(120, 23)
+        nup_TicksPerGeneration.TabIndex = 8
+        nup_TicksPerGeneration.Value = New Decimal(New Integer() {1000, 0, 0, 0})
         ' 
         ' lbl_TicksPerGeneration
         ' 
@@ -678,8 +678,8 @@ Partial Class Form1
         CType(nup_MaxFood, ComponentModel.ISupportInitialize).EndInit()
         CType(nup_MaxFoodTime, ComponentModel.ISupportInitialize).EndInit()
         CType(nup_MinFoodTime, ComponentModel.ISupportInitialize).EndInit()
-        CType(NumericUpDown2, ComponentModel.ISupportInitialize).EndInit()
-        CType(NumericUpDown1, ComponentModel.ISupportInitialize).EndInit()
+        CType(nup_HiddenLayers, ComponentModel.ISupportInitialize).EndInit()
+        CType(nup_HiddenLayerNodes, ComponentModel.ISupportInitialize).EndInit()
         gpb_NeuralNetwork.ResumeLayout(False)
         gpb_NeuralNetwork.PerformLayout()
         tsp_SimulationControls.ResumeLayout(False)
@@ -700,7 +700,7 @@ Partial Class Form1
         CType(nup_FoodSpawnRate, ComponentModel.ISupportInitialize).EndInit()
         gpb_Generation.ResumeLayout(False)
         gpb_Generation.PerformLayout()
-        CType(num_TicksPerGeneration, ComponentModel.ISupportInitialize).EndInit()
+        CType(nup_TicksPerGeneration, ComponentModel.ISupportInitialize).EndInit()
         gpb_Organisms.ResumeLayout(False)
         gpb_Organisms.PerformLayout()
         CType(nup_Organisms, ComponentModel.ISupportInitialize).EndInit()
@@ -746,13 +746,13 @@ Partial Class Form1
     Friend WithEvents lbl_MaxFoodTime As Label
     Friend WithEvents gpb_Food As GroupBox
     Friend WithEvents gpb_Generation As GroupBox
-    Friend WithEvents num_TicksPerGeneration As NumericUpDown
+    Friend WithEvents nup_TicksPerGeneration As NumericUpDown
     Friend WithEvents lbl_TicksPerGeneration As Label
     Friend WithEvents gpb_NeuralNetwork As GroupBox
     Friend WithEvents lbl_HiddenLayerCount As Label
-    Friend WithEvents NumericUpDown2 As NumericUpDown
+    Friend WithEvents nup_HiddenLayers As NumericUpDown
     Friend WithEvents lbl_HiddenLayerNodes As Label
-    Friend WithEvents NumericUpDown1 As NumericUpDown
+    Friend WithEvents nup_HiddenLayerNodes As NumericUpDown
     Friend WithEvents Panel1 As Panel
     Friend WithEvents FlowLayoutPanel1 As FlowLayoutPanel
     Friend WithEvents FlowLayoutPanel2 As FlowLayoutPanel
